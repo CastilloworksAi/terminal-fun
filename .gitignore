@@ -1,0 +1,6 @@
+# Nothing secret lives here, but keep junk out of the repo
+*.bak
+*.tmp
+*.log
+*.swp
+.DS_Store

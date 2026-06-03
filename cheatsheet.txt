@@ -1,0 +1,188 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                  TERMINAL FUN — VIDEO INTRO CHEATSHEET                      ║
+║                     castilloworks / broseph.ai                             ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+──────────────────────────────────────────────────────────────────────────────
+ ⚡ THE EASY BUTTON:  insta
+──────────────────────────────────────────────────────────────────────────────
+  One word = a random ambient effect that auto-stops after 15 seconds.
+  No need to remember anything below. Just record and type:
+
+  insta            # random effect for 15s, then stops & restores terminal
+  insta 20         # run for 20 seconds instead
+  insta -l         # list the whole effect pool
+  export INSTA_SECS=10   # set a default length for the whole session
+
+  Rolls random brand text (BROSEPH.AI / CASTILLOWORKS / SHIP IT / ...) and
+  random colors. Edit the pool in:  sudo nano /usr/local/bin/insta
+  (everything below is the manual menu it pulls from)
+
+
+HOW TO READ THIS:
+  - Just paste a line into the terminal and hit Enter.
+  - Most animations quit with  q  or  Ctrl+C .
+  - Run a font at full screen, start recording, then trigger the effect.
+  - "pty note": nms / sneakers / hollywood only run in a REAL terminal,
+    not when piped to a file. That's normal.
+
+──────────────────────────────────────────────────────────────────────────────
+ ⭐ TOP 4 INTROS (rotate these so nothing feels repeated)
+──────────────────────────────────────────────────────────────────────────────
+
+  # 1. Sneakers-style DECRYPT REVEAL of your brand (the showstopper)
+  figlet BROSEPH.AI | nms -a
+
+  # 2. Colored gradient logo, no waiting
+  toilet -f future -F metal -F gay CASTILLOWORKS
+
+  # 3. "AI engineer at work" hacker montage (quit: Ctrl+C, then q)
+  hollywood
+
+  # 4. Zen slow-grow bonsai (calm / discipline videos)
+  cbonsai -l -i
+
+
+──────────────────────────────────────────────────────────────────────────────
+ 🔓 NMS — "NO MORE SECRETS"  (the decrypt/scramble reveal)
+──────────────────────────────────────────────────────────────────────────────
+  Scrambles text, then resolves it like a movie decryption. Pipe ANYTHING in.
+
+  echo "BROSEPH.AI" | nms                  # basic reveal
+  figlet BROSEPH | nms -a                  # big ASCII + auto-decrypt (-a skips keypress)
+  figlet -f standard CASTILLOWORKS | nms -a -f green
+  toilet -f pagga "AI BUILDER" | nms -a    # styled glyphs decrypting
+  ls -la | nms -a                          # make a normal command look classified
+  cat somefile.txt | nms -a
+
+    Flags:  -a  auto-decrypt (no keypress needed)
+            -f <color>  cyan|green|red|blue|white|yellow|magenta
+            -s "TEXT"   the small text shown during the mask phase
+
+  sneakers          # standalone homage to the movie Sneakers (just runs)
+
+
+──────────────────────────────────────────────────────────────────────────────
+ 🅰  BIG TEXT — figlet & toilet (logos / titles)
+──────────────────────────────────────────────────────────────────────────────
+  figlet BROSEPH                           # classic block letters
+  figlet -f standard "AI DAD"
+
+  # toilet = figlet with COLOR + FILLS (use this for thumbnails/intros)
+  toilet -f future CASTILLOWORKS
+  toilet -f bigmono12 -F gay BROSEPH          # rainbow
+  toilet -f mono12 -F metal -F border AI      # metal + box
+  toilet -f pagga --gay "BUILD IN PUBLIC"
+  toilet -f emboss DISCIPLINE
+  toilet -f smblock -F metal "SHIP IT"
+
+    Good toilet fonts:  future  pagga  bigmono12  mono12  emboss  smblock
+                        bigascii12  wideterm  circle  smbraille
+    Filters (-F):       gay (rainbow)  metal  border  flip  flop  rotate  crop
+    List all fonts:     ls /usr/share/figlet/ | sed 's/\..*//' | sort -u
+    List all filters:   toilet -F list
+
+
+──────────────────────────────────────────────────────────────────────────────
+ 🟩 MATRIX / HACKER VIBES
+──────────────────────────────────────────────────────────────────────────────
+  cmatrix                    # the classic green rain                (quit: q)
+  cmatrix -b                 # bold characters
+  cmatrix -ba -u 2           # bold, async columns, faster
+  cmatrix -C red             # red rain (also: green blue cyan white yellow)
+  cmatrix -s                 # "screensaver" mode — any key exits
+
+  hollywood                  # multi-pane fake hacking montage     (Ctrl+C, q)
+
+
+──────────────────────────────────────────────────────────────────────────────
+ 🌊 AMBIENT / SATISFYING LOOPS (great under a voiceover)
+──────────────────────────────────────────────────────────────────────────────
+  /usr/games/pipes           # the old "3D pipes" screensaver       (quit: q/Ctrl+C)
+  /usr/games/pipes -t 0 -R   # pipe type 0, random colors
+  /usr/games/pipes -p 5 -f 30 # 5 pipes, smoother framerate
+
+  asciiquarium               # animated ASCII fish tank             (quit: q)
+
+  cbonsai -l                 # bonsai grows live                    (live mode)
+  cbonsai -l -i              # infinite — keeps growing new trees
+  cbonsai -l -t 0.02         # faster growth
+
+  tty-clock -c               # big centered digital clock           (quit: q/Ctrl+C)
+  tty-clock -c -C 2          # color 2 (0-7); good for countdown intros
+  tty-clock -c -s -D         # show seconds + date
+
+
+──────────────────────────────────────────────────────────────────────────────
+ 🔥 FIRE / DEMOSCENE / CHAOS
+──────────────────────────────────────────────────────────────────────────────
+  cacafire                   # colorful roaring ASCII fire          (quit: any key)
+  aafire                     # black & white fire (aalib classic)
+  bb                         # legendary aalib audiovisual demo     (quit: q)
+
+
+──────────────────────────────────────────────────────────────────────────────
+ 🚂 GAGS / EASTER EGGS
+──────────────────────────────────────────────────────────────────────────────
+  sl                         # steam locomotive drives across screen
+  sl -e                      # smaller, can be interrupted
+  sl -F                      # it FLIES
+  nyancat                    # rainbow pop-tart cat                  (Ctrl+C)
+  nyancat -s                 # no sound/telemetry
+
+
+──────────────────────────────────────────────────────────────────────────────
+ 🎬 COMBO RECIPES (chain effects for a real intro sequence)
+──────────────────────────────────────────────────────────────────────────────
+
+  # Decrypt your logo, then hold it
+  figlet -f standard "CASTILLOWORKS" | nms -a -f cyan
+
+  # Centered title card with color (needs `toilet`)
+  clear; toilet -f future -F gay -F border "  BROSEPH.AI  "
+
+  # Fake boot-up -> reveal (paste as one line)
+  clear; for s in "booting..." "loading models..." "ready."; do echo "$s"; sleep 0.6; done; figlet BROSEPH | nms -a
+
+  # Matrix rain for 3 seconds, then your name decrypts
+  timeout 3 cmatrix -b; clear; figlet "BROSEPH.AI" | nms -a -f green
+
+  # Tip: hide the typed command on camera by clearing first:
+  #   clear && <your effect>
+
+
+──────────────────────────────────────────────────────────────────────────────
+ ⌨  UNIVERSAL QUIT KEYS
+──────────────────────────────────────────────────────────────────────────────
+  q  ............ cmatrix, pipes, asciiquarium, tty-clock, bb
+  Ctrl+C  ....... hollywood, nyancat, anything stuck
+  any key  ...... cacafire, aafire, cmatrix -s
+  (nms waits for a keypress before decrypting unless you pass -a)
+
+
+──────────────────────────────────────────────────────────────────────────────
+ 🔁 REINSTALL (if you set up a new machine)
+──────────────────────────────────────────────────────────────────────────────
+  sudo apt-get install -y sl hollywood nyancat bb libaa-bin cmatrix \
+       cbonsai pipes-sh tty-clock figlet toilet caca-utils libncurses-dev
+
+  # nms + sneakers (build from source):
+  git clone https://github.com/bartobri/no-more-secrets.git
+  cd no-more-secrets && make all-ncurses && sudo make install
+  sudo cp bin/sneakers /usr/local/bin/
+
+  # asciiquarium (perl):
+  sudo apt-get install -y cpanminus libcurses-perl
+  sudo cpanm --notest Term::Animation
+  sudo wget -O /usr/local/bin/asciiquarium \
+    https://raw.githubusercontent.com/cmatsuoka/asciiquarium/master/asciiquarium
+  sudo chmod +x /usr/local/bin/asciiquarium
+
+  # the `insta` launcher itself lives at /usr/local/bin/insta — back it up:
+  #   cp /usr/local/bin/insta ~/insta.backup
+  # restore on a new machine:
+  #   sudo cp ~/insta.backup /usr/local/bin/insta && sudo chmod +x /usr/local/bin/insta
+
+══════════════════════════════════════════════════════════════════════════════
+ Installed & tested 2026-06-02.  All commands above are live on this machine.
+══════════════════════════════════════════════════════════════════════════════

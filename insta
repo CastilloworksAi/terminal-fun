@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# insta — launch a random fun terminal effect that auto-stops after a few seconds.
+# Great as an ambient intro/B-roll for screen recordings. Just type `insta`.
+#
+#   insta            random effect for 15s, then stops and restores the terminal
+#   insta 20         run for 20 seconds instead
+#   insta -l         list the effect pool (only what's installed)
+#   INSTA_SECS=10    env var to set a default length for the whole session
+#   INSTA_TEXT="A,B" env var (comma-separated) to customize the big-text pool
+#
+# Part of: https://github.com/CastilloworksAi/terminal-fun   (MIT)
+
+# ---- Big-text pool (customize via INSTA_TEXT="ONE,TWO,THREE") ----
+if [[ -n "$INSTA_TEXT" ]]; then
+  IFS=',' read -r -a TEXTS <<< "$INSTA_TEXT"
+else
+  TEXTS=("HELLO WORLD" "TERMINAL FUN" "LET'S GO" "STAY CURIOUS" "BUILD STUFF" "GG")
+fi
+TXT="${TEXTS[$RANDOM % ${#TEXTS[@]}]}"
+
+# ---- Random color for effects that accept one ----
+COLORS=(green cyan red blue white yellow magenta)
+CLR="${COLORS[$RANDOM % ${#COLORS[@]}]}"
+
+# ---- pipes ships as `pipes` (PATH) or `/usr/games/pipes` depending on distro ----
+if command -v pipes >/dev/null 2>&1; then PIPESBIN="pipes"
+elif [[ -x /usr/games/pipes ]]; then PIPESBIN="/usr/games/pipes"
+else PIPESBIN=""; fi
+
+# ---- Effect pool: "leading-binary | full command line". Add/remove freely. ----
+ALL=(
+  "nms|figlet '$TXT' | nms -a -f $CLR"
+  "toilet|toilet -f future -F metal -F gay '$TXT'"
+  "toilet|toilet -f pagga --gay '$TXT'"
+  "toilet|toilet -f bigmono12 -F metal '$TXT'"
+  "cmatrix|cmatrix -b -C $CLR"
+  "$PIPESBIN|$PIPESBIN -R"
+  "asciiquarium|asciiquarium"
+  "cbonsai|cbonsai -l -i"
+  "tty-clock|tty-clock -c -C $((RANDOM % 8))"
+  "cacafire|cacafire"
+  "aafire|aafire"
+  "bb|bb"
+  "sl|sl -e"
+  "nyancat|nyancat -s"
+  "hollywood|hollywood"
+)
+
+# Keep only effects whose leading binary is installed
+EFFECTS=()
+for entry in "${ALL[@]}"; do
+  bin="${entry%%|*}"
+  cmd="${entry#*|}"
+  [[ -z "$bin" ]] && continue
+  if command -v "$bin" >/dev/null 2>&1 || [[ -x "$bin" ]]; then
+    EFFECTS+=("$cmd")
+  fi
+done
+
+# Fallback if nothing is installed yet
+[[ ${#EFFECTS[@]} -eq 0 ]] && EFFECTS=("echo 'No effects installed. Run ./install.sh first.'")
+
+# ---- -l / --list ----
+if [[ "$1" == "-l" || "$1" == "--list" ]]; then
+  printf '%s\n' "${EFFECTS[@]}"
+  exit 0
+fi
+
+# ---- Run length in seconds (arg 1, or INSTA_SECS, default 15) ----
+SECS="${1:-${INSTA_SECS:-15}}"
+[[ "$SECS" =~ ^[0-9]+$ ]] || SECS=15
+
+# ---- Restore the terminal no matter how the effect exits ----
+cleanup() { stty sane 2>/dev/null; tput cnorm 2>/dev/null; clear; }
+trap cleanup EXIT INT TERM
+
+# ---- Pick one at random and run it ----
+PICK="${EFFECTS[$RANDOM % ${#EFFECTS[@]}]}"
+clear
+sleep 0.3   # tiny pause so a screen recording catches a clean start
+timeout -s INT -k 2 "$SECS" bash -c "$PICK"

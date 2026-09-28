@@ -1,6 +1,6 @@
 # terminal-fun 🎬
 
-A tiny toolkit of fun terminal animations — and **`insta`**, a one-word launcher
+A tiny toolkit of fun terminal animations, and **`insta`**, a one-word launcher
 that fires a random one as ambient B-roll for your screen recordings.
 
 Type `insta`, hit record. Every run is a different effect that auto-stops after
@@ -22,14 +22,14 @@ cd terminal-fun
 insta
 ```
 
-The installer is idempotent — safe to re-run, and it skips anything already
+The installer is idempotent, safe to re-run, and it skips anything already
 installed.
 
 ## What's in the box
 
 | Command | Effect |
 |---|---|
-| `nms` | Sneakers-style "decrypt" reveal — pipe any text in |
+| `nms` | Sneakers-style "decrypt" reveal: pipe any text in |
 | `sneakers` | Standalone homage to the movie *Sneakers* |
 | `hollywood` | Fake "hacker at work" split-pane montage |
 | `cmatrix` | The classic green matrix rain (and other colors) |
@@ -72,20 +72,20 @@ automatically, so it degrades gracefully on a partial install.
 
 ## Notes
 
-- `nms`, `sneakers`, and `hollywood` only run in a **real terminal** — they
+- `nms`, `sneakers`, and `hollywood` only run in a **real terminal**; they
   can't render when piped to a file. That's expected.
 - `hollywood` needs `byobu`/`tmux` (pulled in by the installer).
 
 ## Credits
 
-This repo bundles and credits these excellent open-source tools — all rights
+This repo bundles and credits these excellent open-source tools. All rights
 belong to their authors:
 
-- [no-more-secrets](https://github.com/bartobri/no-more-secrets) — Brian Barto (GPL-3.0)
-- [asciiquarium](https://robobunny.com/projects/asciiquarium/) — Kirk Baucom
+- [no-more-secrets](https://github.com/bartobri/no-more-secrets): Brian Barto (GPL-3.0)
+- [asciiquarium](https://robobunny.com/projects/asciiquarium/): Kirk Baucom
 - [cmatrix](https://github.com/abishekvashok/cmatrix), `pipes-sh`, `cbonsai`,
   `tty-clock`, `hollywood`, `sl`, `nyancat`, `figlet`, `toilet`, `aalib`/`bb`,
-  `libcaca`/`cacafire` — their respective authors.
+  `libcaca`/`cacafire`: their respective authors.
 
 The `insta` launcher, `install.sh`, and `cheatsheet.txt` in this repo are
 licensed under the [MIT License](LICENSE).
